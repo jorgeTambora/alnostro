@@ -3,34 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Al Nostro Social Video Pipeline (SVP)</title>
-    <meta name="description" content="Al Nostro Social Video Pipeline (SVP) is a desktop application for video automation and secure Cloud Backups to Google Drive.">
+    <title>Al Nostro Social Video Pipeline (SVP) - Desktop Video Automation</title>
+    <meta name="description" content="Al Nostro Social Video Pipeline (SVP) is a standalone Windows desktop software suite for automating video transcription, dynamic 9:16 portrait cropping, and direct multi-platform scheduling including TikTok.">
     <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="SVP.ico">
     <style>
-        /* Homepage specific styles */
         .hero {
-            padding: 8rem 0 4rem;
+            padding: 5rem 0 3rem;
             text-align: center;
             position: relative;
         }
-        .hero-badge {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background: rgba(99, 102, 241, 0.1);
-            color: var(--accent-primary);
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
         .hero-title {
-            font-size: 4rem;
+            font-size: 3.8rem;
             font-weight: 700;
             margin-bottom: 1.5rem;
-            line-height: 1.1;
+            line-height: 1.15;
         }
         .hero-title span {
             background: var(--accent-gradient);
@@ -40,70 +27,71 @@
         .hero-subtitle {
             font-size: 1.25rem;
             color: var(--text-secondary);
-            max-width: 650px;
-            margin: 0 auto 3rem;
+            max-width: 720px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
         }
         .mockup-container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid var(--border-glass);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
         .mockup-container:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 35px 70px rgba(0,0,0,0.6), 0 0 0 1px rgba(168, 85, 247, 0.3);
+            transform: translateY(-6px);
+            box-shadow: 0 35px 75px rgba(0,0,0,0.7), 0 0 0 1px rgba(168, 85, 247, 0.35);
         }
         .mockup-container img {
             width: 100%;
             display: block;
         }
-        .features {
-            padding: 6rem 0;
+        .features-grid {
+            padding: 4rem 0;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
         }
         .feature-card {
             background: var(--bg-card);
             border: 1px solid var(--border-glass);
-            border-radius: 24px;
-            padding: 2.5rem;
-            transition: transform 0.3s ease, background 0.3s ease;
+            border-radius: 20px;
+            padding: 2.25rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
             backdrop-filter: blur(10px);
         }
         .feature-card:hover {
             transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.05);
             border-color: rgba(99, 102, 241, 0.4);
         }
         .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
+            font-size: 2.25rem;
+            margin-bottom: 1.25rem;
             display: inline-block;
             background: var(--bg-glass);
-            width: 60px;
-            height: 60px;
-            line-height: 60px;
+            width: 56px;
+            height: 56px;
+            line-height: 56px;
             text-align: center;
-            border-radius: 16px;
+            border-radius: 14px;
             border: 1px solid var(--border-glass);
         }
         .feature-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
         }
         .feature-card p {
             color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
         @media (max-width: 768px) {
-            .hero-title { font-size: 2.8rem; }
-            .hero { padding: 4rem 0 2rem; }
+            .hero-title { font-size: 2.5rem; }
+            .hero { padding: 3rem 0 2rem; }
         }
     </style>
-    <link rel="icon" type="image/x-icon" href="SVP.ico">
 </head>
 <body>
 
@@ -112,6 +100,7 @@
         <div class="nav-links">
             <a href="index.html" class="active">Home</a>
             <a href="user_guide.html">User Guide</a>
+            <a href="tiktok.html">TikTok Integration</a>
             <a href="about.html">About</a>
             <a href="download.html">Download</a>
             <a href="contact.html">Contact</a>
@@ -124,39 +113,241 @@
         <div class="bg-glow-right"></div>
         
         <div class="container">
+            <!-- HERO SECTION -->
             <section class="hero animate-up">
-                <img src="Al%20Nostro%20Logo%20Design.png" alt="Al Nostro Logo" style="display: block; margin: 0 auto 1.5rem auto; max-width: 200px; height: auto;">
-                <div class="hero-badge">Professional Creator Tools</div>
-                <h1 class="hero-title">Al Nostro Social Video Pipeline (SVP)</h1>
+                <img src="Al%20Nostro%20Logo%20Design.png" alt="Al Nostro Logo" style="display: block; margin: 0 auto 1.5rem auto; max-width: 180px; height: auto;">
+                <div class="section-badge">Windows Desktop Application &bull; v1.0 Production</div>
+                <h1 class="hero-title">Automate Your Video Workflow With <span>SVP</span></h1>
                 <p class="hero-subtitle">
-                    The ultimate desktop pipeline for automating video transcription, dynamic portrait cropping with face and object tracking, and scheduling directly to your favorite social feeds.
+                    The professional Windows desktop pipeline for automating video transcription, dynamic portrait cropping with face and object tracking, and direct API scheduling to TikTok, YouTube, Meta, and X.
                 </p>
+
+                <div class="hero-cta-group">
+                    <a href="download.html" class="btn-primary">Download for Windows</a>
+                    <a href="tiktok.html" class="btn-secondary">TikTok Integration Guide &rarr;</a>
+                    <a href="user_guide.html" class="btn-secondary">User Documentation</a>
+                </div>
                 
                 <div class="mockup-container delay-1 animate-up">
-                    <img src="Al-nostro-svp.jpg" alt="SVP Application Interface showing video cropping and scheduling">
+                    <img src="Al-nostro-svp.jpg" alt="Al Nostro Social Video Pipeline Desktop Interface showing automated editing, accounts management, and queue scheduling">
                 </div>
             </section>
 
-            <section class="features animate-up delay-2">
-                <div class="feature-card">
-                    <div class="feature-icon">✂️</div>
-                    <h3>Smart 9:16 Cropping</h3>
-                    <p>Automatically track speakers or custom objects (like instruments) to generate perfectly framed portrait cuts for Shorts, Reels, and TikTok.</p>
+            <!-- ARCHITECTURE BANNER (Addressing Desktop vs Web) -->
+            <div class="arch-banner animate-up delay-2">
+                <div class="arch-icon">🛡️</div>
+                <div class="arch-text">
+                    <h4>100% Local Desktop Application &bull; Zero Central Cloud Processing</h4>
+                    <p>
+                        SVP is a native Windows desktop client application. All video rendering, transcription, cropping, and OAuth token exchanges execute strictly on your local PC. Your media files, API keys, and account tokens are never transmitted to or stored on an intermediary server, ensuring full data sovereignty and privacy.
+                    </p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⏱️</div>
-                    <h3>Direct Scheduling</h3>
-                    <p>Connect your YouTube, TikTok, Meta, and X accounts securely. Schedule your processed clips to auto-publish without leaving the app.</p>
+            </div>
+
+            <!-- WORKFLOW SECTION -->
+            <section class="workflow-section">
+                <div class="section-header">
+                    <div class="section-badge">Streamlined Workflow</div>
+                    <h2 class="section-title">How <span>SVP</span> Works</h2>
+                    <p class="section-subtitle">From raw landscape video to scheduled social publications in four automated steps.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
-                    <h3>Local & Secure</h3>
-                    <p>SVP runs locally on your machine. Your credentials and videos never touch a central server, ensuring absolute privacy and security.</p>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-badge">1</div>
+                        <h3>Smart Video Ingestion</h3>
+                        <p>Configure a watch folder. SVP monitors for new video files, automatically analyzes the content, and prepares portrait 9:16 cuts using AI face and object tracking.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-badge">2</div>
+                        <h3>One-Click Social Connect</h3>
+                        <p>Authenticate your TikTok, YouTube, Meta, or X accounts directly from the desktop UI using secure RFC 8252 PKCE OAuth loopback to localhost.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-badge">3</div>
+                        <h3>Queue &amp; Schedule</h3>
+                        <p>Customize captions, hashtags, privacy levels, and publishing times in the intuitive Queue dashboard or TikTok Upload Wizard.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-badge">4</div>
+                        <h3>Background Publishing</h3>
+                        <p>The local background worker executes jobs at your scheduled time, posting directly to your social feeds via official APIs without manual intervention.</p>
+                    </div>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">☁️</div>
-                    <h3>Cloud Backups</h3>
-                    <p>SVP integrates seamlessly with <strong>Google Drive</strong> to securely and automatically back up your local database and application settings.</p>
+            </section>
+
+            <!-- DEDICATED TIKTOK INTEGRATION SHOWCASE -->
+            <section class="integration-showcase">
+                <div class="integration-card">
+                    <div class="integration-layout">
+                        <div class="integration-content">
+                            <div class="section-badge">Official Integration</div>
+                            <h3>Direct Publishing to <span>TikTok</span></h3>
+                            <p>
+                                SVP integrates with the official <strong>TikTok for Developers</strong> platform to give creators a friction-free, compliant publishing experience without manual phone transfers.
+                            </p>
+                            <ul class="integration-list">
+                                <li>
+                                    <span class="check-icon">&#10003;</span>
+                                    <span><strong>Login Kit (<code>user.info.basic</code>):</strong> Securely verify identity, showing your TikTok username and avatar in the desktop UI.</span>
+                                </li>
+                                <li>
+                                    <span class="check-icon">&#10003;</span>
+                                    <span><strong>Content Posting API (<code>video.upload</code>):</strong> Publish high-definition 9:16 video clips with automated captions directly to your TikTok account.</span>
+                                </li>
+                                <li>
+                                    <span class="check-icon">&#10003;</span>
+                                    <span><strong>Full Privacy Control:</strong> Select post visibility (Public, Friends Only, or Self-Only) and toggle Comments, Duet, and Stitch before publishing.</span>
+                                </li>
+                                <li>
+                                    <span class="check-icon">&#10003;</span>
+                                    <span><strong>Strict Local Security:</strong> OAuth 2.0 PKCE flow redirects to <code>http://127.0.0.1:8767/callback</code>. Tokens remain encrypted on your workstation.</span>
+                                </li>
+                            </ul>
+                            <a href="tiktok.html" class="btn-primary">View TikTok Integration Documentation &rarr;</a>
+                        </div>
+
+                        <div class="integration-box-ui">
+                            <div class="ui-header">
+                                <div class="ui-title">
+                                    <span>🎵</span> TikTok Upload Wizard
+                                </div>
+                                <div class="ui-badge-pill">Connected &bull; Active</div>
+                            </div>
+                            <div class="ui-row">
+                                <div class="ui-label">Authenticated Account</div>
+                                <div class="ui-val">@creator (Verified via Login Kit)</div>
+                            </div>
+                            <div class="ui-row">
+                                <div class="ui-label">Selected Media File</div>
+                                <div class="ui-val">output_portrait_9x16_cut.mp4</div>
+                            </div>
+                            <div class="ui-row">
+                                <div class="ui-label">Post Privacy Level</div>
+                                <div class="ui-val">Public to Everyone &bull; Comments ON</div>
+                            </div>
+                            <div class="ui-row">
+                                <div class="ui-label">Publishing Method</div>
+                                <div class="ui-val">Direct API Background Post (Scheduled)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CORE FEATURES GRID -->
+            <section class="features-section">
+                <div class="section-header">
+                    <div class="section-badge">Comprehensive Toolset</div>
+                    <h2 class="section-title">Built For <span>Creator Workflows</span></h2>
+                    <p class="section-subtitle">Everything you need to automate video resizing, transcription, and multi-channel distribution.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">✂️</div>
+                        <h3>Intelligent 9:16 Cropping</h3>
+                        <p>Automatically track speakers or custom objects (like musical instruments) to generate perfectly framed portrait cuts for TikTok, YouTube Shorts, and Instagram Reels.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">⏱️</div>
+                        <h3>Multi-Platform Scheduling</h3>
+                        <p>Connect your TikTok, YouTube, Meta, and X accounts securely. Schedule your processed clips across all networks from a single, organized queue.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎙️</div>
+                        <h3>Local AI Transcription</h3>
+                        <p>Powered by local Whisper AI models. Transcribe speech, generate accurate subtitles, and produce SEO-optimized titles and descriptions without third-party fees.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Local &amp; Secure Architecture</h3>
+                        <p>SVP runs 100% locally on your machine. Your credentials, tokens, and videos never touch external servers, giving you complete data privacy and security.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">☁️</div>
+                        <h3>Automated Cloud Backups</h3>
+                        <p>Integrate seamlessly with Google Drive to securely back up your application settings and local SQLite queue database to prevent hardware failure loss.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Automated Watch Folders</h3>
+                        <p>Drop raw camera footage into designated watch folders. SVP detects new media, edits cuts, and stages them for publishing automatically.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TECHNICAL SPECIFICATIONS -->
+            <section class="specs-section">
+                <div class="section-header">
+                    <div class="section-badge">System Requirements</div>
+                    <h2 class="section-title">Technical <span>Specifications</span></h2>
+                    <p class="section-subtitle">Engineered for speed, reliability, and low latency on Windows desktop systems.</p>
+                </div>
+
+                <div class="specs-grid">
+                    <div class="spec-card">
+                        <div class="spec-name">Operating System</div>
+                        <div class="spec-val">Windows 10 / 11</div>
+                        <div class="spec-detail">64-bit architecture supported</div>
+                    </div>
+
+                    <div class="spec-card">
+                        <div class="spec-name">Runtime &amp; GUI</div>
+                        <div class="spec-val">Python 3.11 + PySide6</div>
+                        <div class="spec-detail">Native Qt6 desktop rendering</div>
+                    </div>
+
+                    <div class="spec-card">
+                        <div class="spec-name">Transcoding Engine</div>
+                        <div class="spec-val">FFmpeg 7.x Integrated</div>
+                        <div class="spec-detail">Hardware-accelerated encoding</div>
+                    </div>
+
+                    <div class="spec-card">
+                        <div class="spec-name">OAuth 2.0 Standard</div>
+                        <div class="spec-val">RFC 8252 Native PKCE</div>
+                        <div class="spec-detail">Loopback IP listener on localhost</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FREQUENTLY ASKED QUESTIONS -->
+            <section class="faq-section">
+                <div class="section-header">
+                    <div class="section-badge">Support &amp; Answers</div>
+                    <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+                    <p class="section-subtitle">Common questions regarding software architecture, TikTok integration, and data handling.</p>
+                </div>
+
+                <div class="faq-grid">
+                    <div class="faq-card">
+                        <h4><span>❓</span> Is SVP a web app or desktop software?</h4>
+                        <p>SVP is a 100% native Windows desktop application. There is no web login or cloud-hosted interface; the application is downloaded, installed, and run locally on your PC.</p>
+                    </div>
+
+                    <div class="faq-card">
+                        <h4><span>❓</span> How does the TikTok connection work?</h4>
+                        <p>SVP uses official TikTok for Developers Login Kit. Clicking 'Connect' opens your default browser to TikTok's secure authorization page. Once granted, TikTok redirects back to a local loopback server (<code>http://127.0.0.1:8767/callback</code>) on your machine.</p>
+                    </div>
+
+                    <div class="faq-card">
+                        <h4><span>❓</span> Where are my tokens and videos stored?</h4>
+                        <p>All authentication tokens and video files remain strictly on your local computer in your encrypted user application profile. We operate no central servers to store your data.</p>
+                    </div>
+
+                    <div class="faq-card">
+                        <h4><span>❓</span> Can I revoke TikTok permissions anytime?</h4>
+                        <p>Yes. You can disconnect your account inside SVP under Settings, or revoke app permissions at any time directly through your TikTok mobile app or account settings.</p>
+                    </div>
                 </div>
             </section>
         </div>
@@ -173,6 +364,8 @@
                 <ul>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="user_guide.html">User Guide</a></li>
+                    <li><a href="tiktok.html">TikTok Integration</a></li>
+                    <li><a href="download.html">Download</a></li>
                     <li><a href="contact.html">Contact Support</a></li>
                 </ul>
             </div>

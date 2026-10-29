@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Integration & Compliance - Al Nostro Social Video Pipeline (SVP)</title>
+    <meta name="description" content="Official integration documentation, permissions overview, and privacy compliance details for the TikTok integration in Al Nostro Social Video Pipeline (SVP).">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="SVP.ico">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">Al Nostro Social Video Pipeline (SVP)</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="user_guide.html">User Guide</a>
+            <a href="tiktok.html" class="active">TikTok Integration</a>
+            <a href="about.html">About</a>
+            <a href="download.html">Download</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <a href="subscribe.html" class="nav-cta">Get Started</a>
+    </nav>
+
+    <main>
+        <div class="bg-glow"></div>
+        <div class="bg-glow-right"></div>
+        <div class="container">
+            <div class="page-header animate-up">
+                <img src="Al%20Nostro%20Logo%20Design.png" alt="Al Nostro Logo" style="display: block; margin: 0 auto 1.5rem auto; max-width: 200px; height: auto;">
+                <div class="section-badge">Platform Integration &amp; Compliance</div>
+                <h1 class="page-title">TikTok Integration <span>Documentation</span></h1>
+                <p class="page-subtitle">Learn how Al Nostro Social Video Pipeline securely connects with TikTok via official developer APIs to automate video publishing.</p>
+            </div>
+            
+            <div class="doc-content animate-up delay-1">
+                <h2>1. Overview &amp; Architecture</h2>
+                <p><strong>Al Nostro Social Video Pipeline (SVP)</strong> is a local Windows desktop client application (not a web-hosted SaaS). It equips content creators, musicians, and video editors with automated tools to transcode raw landscape video, generate dynamic 9:16 portrait cuts with intelligent tracking, and schedule posts across connected social channels.</p>
+                <p>SVP integrates with TikTok via the official <strong>TikTok for Developers</strong> platform using RFC 8252 (OAuth 2.0 for Native Apps with PKCE). All API requests and OAuth token exchanges occur strictly on the user's local workstation, with no intermediary servers.</p>
+
+                <h2>2. Products &amp; Scopes Requested</h2>
+                <p>SVP requests only the minimal necessary permissions required to verify account connectivity and publish creator video content:</p>
+                <ul>
+                    <li>
+                        <strong>Login Kit (Scope: <code>user.info.basic</code>):</strong><br>
+                        <em>Purpose:</em> Reads the creator's public profile information (specifically Open ID, display name, and avatar URL).<br>
+                        <em>Usage:</em> This information is displayed in the SVP desktop interface to visually confirm which TikTok account is active and connected, preventing accidental uploads to incorrect accounts. SVP does not read private messages, follower lists, or analytics.
+                    </li>
+                    <li>
+                        <strong>Content Posting API (Scope: <code>video.upload</code> &amp; Direct Post):</strong><br>
+                        <em>Purpose:</em> Uploads the user's processed 9:16 video media files, captions, and cover offset directly to their TikTok account.<br>
+                        <em>Usage:</em> Content is uploaded as either a creator draft or scheduled publication according to the explicit choices made by the user in the SVP desktop scheduling queue.
+                    </li>
+                </ul>
+
+                <h2>3. Security &amp; Local Credential Storage</h2>
+                <p>We respect creator privacy and adhere to the highest security standards:</p>
+                <ul>
+                    <li><strong>No Central Servers:</strong> SVP has no central web database storing user credentials or media. Your TikTok OAuth access tokens, refresh tokens, and video files reside strictly on your local PC in encrypted application configuration storage.</li>
+                    <li><strong>PKCE OAuth Flow:</strong> Authentication is handled through a secure browser window directed to <code>https://www.tiktok.com/v2/auth/authorize/</code>. Authorization redirects directly back to a local loopback server (<code>http://127.0.0.1:8767/callback</code>) on your machine.</li>
+                    <li><strong>Direct API Communication:</strong> All requests to <code>https://open.tiktokapis.com</code> are sent directly from your local IP address using standard HTTPS encryption.</li>
+                </ul>
+
+                <h2>4. User Control, Privacy Levels &amp; Publishing Options</h2>
+                <p>Creators retain full control over every video sent through SVP before publication:</p>
+                <ul>
+                    <li><strong>Post Privacy:</strong> Creators can choose the privacy level of each video (Public, Friends Only, or Self-Only/Private) via the TikTok Upload Wizard.</li>
+                    <li><strong>Interaction Controls:</strong> Creators can independently toggle options to allow or disable Comments, Duets, and Stitches.</li>
+                    <li><strong>Commercial Disclosures:</strong> Creators can specify whether content contains promotional or AI-generated material in accordance with TikTok community standards.</li>
+                </ul>
+
+                <h2>5. Managing &amp; Revoking Access</h2>
+                <p>Creators can disconnect their TikTok account at any time:</p>
+                <ul>
+                    <li><strong>Inside SVP:</strong> Open <em>General Settings &rarr; Accounts &rarr; TikTok</em> and click <em>Disconnect Account</em>. This immediately purges all stored tokens from your local hard drive.</li>
+                    <li><strong>From TikTok:</strong> In the TikTok mobile app or web browser, go to <em>Settings and Privacy &rarr; Security and login &rarr; Manage app permissions</em>, locate <strong>Al Nostro SVP</strong>, and click <em>Remove access</em>.</li>
+                </ul>
+
+                <h2>6. Official Compliance &amp; Legal Policies</h2>
+                <p>Use of the TikTok integration within SVP is governed by both our local policies and TikTok's terms:</p>
+                <ul>
+                    <li><a href="privacy_policy.html">Al Nostro SVP Privacy Policy</a></li>
+                    <li><a href="terms_of_service.html">Al Nostro SVP Terms of Service</a></li>
+                    <li><a href="https://www.tiktok.com/legal/terms-of-service" target="_blank" rel="noopener">TikTok Terms of Service (Official)</a></li>
+                    <li><a href="https://www.tiktok.com/legal/privacy-policy" target="_blank" rel="noopener">TikTok Privacy Policy (Official)</a></li>
+                    <li><a href="https://developers.tiktok.com/" target="_blank" rel="noopener">TikTok for Developers Portal</a></li>
+                </ul>
+
+                <h2>7. Contact Support</h2>
+                <p>If you have questions about our TikTok integration, API compliance, or data security, please contact our support team at <a href="mailto:info@alnostro.com">info@alnostro.com</a> or visit our <a href="contact.html">Contact Page</a>.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Al Nostro Social Video Pipeline (SVP)</h3>
+                <p>Empowering creators to scale their content effortlessly with intelligent, local-first automation.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="user_guide.html">User Guide</a></li>
+                    <li><a href="tiktok.html">TikTok Integration</a></li>
+                    <li><a href="contact.html">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy_policy.html">Privacy Policy</a></li>
+                    <li><a href="terms_of_service.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Al Nostro Social Video Pipeline. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
